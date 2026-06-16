@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Макс — демо-форма</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 50px auto; padding: 20px; background: #f4f4f4; }
+        input, button { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; }
+        #output { background: white; padding: 15px; border-radius: 6px; margin-top: 20px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h2>📝 Форма (данные НЕ отправляются)</h2>
+    <input type="text" id="name" placeholder="Имя">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="message" placeholder="Сообщение">
+    <button onclick="showData()">Показать данные (локально)</button>
+    <div id="output">⬆️ Введите данные и нажмите кнопку</div>
+
+    <script>
+        function showData() {
+            const name = document.getElementById('name').value || '—';
+            const email = document.getElementById('email').value || '—';
+            const message = document.getElementById('message').value || '—';
+            document.getElementById('output').innerHTML = 
+                `📌 Имя: ${name}\n📧 Email: ${email}\n📝 Сообщение: ${message}\n\n⏰ Время: ${new Date().toLocaleString()}`;
+        }
+    </script>
+    <p style="font-size: 12px; color: #999;">⚠️ Данные никуда не передаются, только отображаются на экране</p>
+</body>
+</html>
